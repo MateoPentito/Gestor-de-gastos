@@ -41,12 +41,13 @@ function updateUI() {
   transacciones.forEach((t, index) => {
     // Crear un elemento <li> para cada transacción
     const li = document.createElement('li');
-    li.innerHTML = `
-      ${t.concepto} - ${t.type} - $${t.monto}
+
+    li.innerHTML = `  
+      <p>${t.concepto} - ${t.type} - $${t.monto}</p>
       <button onclick="deleteTransaction(${index})">❌</button>
     `;
     transaccionList.appendChild(li);
-
+    li.classList.add("transaccion-item");
     // Sumar ingresos y gastos
     if (t.type === 'ingreso') totalIncome += parseFloat(t.monto);
     else totalExpense += parseFloat(t.monto);
