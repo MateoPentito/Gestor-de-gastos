@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>💰 Gestion de gastos</title>
+    <link rel="stylesheet" href="../Css/estilos.css">
+
+</head>
+
+<body>
+    <h1>💰 Gestion de gastos 💰</h1>
+
+    <section class="form-section">
+        <h2>Agregar gastos</h2>
+        <form id="transaccion-form">
+            <input type="text" id="concepto" placeholder="Concepto" required>
+            <input type="number" id="monto" placeholder="Monto" required>
+            <select id="type">
+                <option value="ingreso">Ingreso</option>
+                <option value="gasto">Gasto</option>
+            </select>
+            <button type="submit">Agregar</button>
+        </form>
+    </section>
+
+    <!-- Los <span> tienen IDs para que JavaScript pueda cambiar sus valores dinámicamente-->
+    <section class="summary">
+        <div>Ingresos: $<span id="total-income">0</span></div>
+        <div>Gastos: $<span id="total-expense">0</span></div>
+        <div>Balance: $<span id="balance">0</span></div>
+    </section>
+
+    <section class="transacciones">
+        <h2>Transacciones</h2>
+        <ul id="transaccion-list"></ul>
+    </section>
+
+    <section class="charts">
+        <h2>Visualizacion</h2>
+        <div class="chart-container">
+            <canvas id="financeChart"></canvas>
+        </div>
+    </section>
+
+    <script src="../Js/script.js"></script>
+</body>
+
+</html>
